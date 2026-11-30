@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetPulse — Local network monitor</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><div class="mark"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M4 20h8l5-12 7 24 5-12h7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></div><div>NetPulse<small>NETWORK OPERATIONS</small></div></div>
+<div class="label">WORKSPACE</div><div class="nav">◈ &nbsp; Overview</div>
+<div class="label mode-label">DATA SOURCE</div><button id="demo-mode" class="mode active" aria-pressed="true">✦ &nbsp; Demo environment</button><button id="live-mode" class="mode" aria-pressed="false">● &nbsp; Live network</button>
+<div class="footer"><span class="dot"></span> Local monitoring<p>Only registered private LAN and loopback targets are supported.</p></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">NETWORK OPERATIONS / OVERVIEW</div><h1>Network overview</h1></div><div class="head-actions"><span id="mode-badge" class="pill demo">DEMO · SIMULATED</span><button class="secondary" id="refresh">↻ Refresh</button></div></header>
+<div class="content">
+<div class="intro"><div><h2>See your network at a glance.</h2><p>Monitor reachability, response times and recent probe failures.</p></div><div class="controls"><label for="hours">History</label><select id="hours"><option value="1">Last hour</option><option value="6">Last 6 hours</option><option value="24" selected>Last 24 hours</option><option value="168">Last 7 days</option></select></div></div>
+<div class="banner" id="mode-note">Demo data is simulated. The demo itself does not probe these targets.</div>
+<div class="metrics">
+<div class="metric"><span class="metric-icon blue">◈</span><small>REGISTERED TARGETS</small><strong id="total">—</strong><span id="total-note">Devices</span></div>
+<div class="metric"><span class="metric-icon green">●</span><small>RESPONDING</small><strong id="up">—</strong><span>Latest recorded status</span></div>
+<div class="metric"><span class="metric-icon red">!</span><small>NOT RESPONDING</small><strong id="down">—</strong><span id="unknown-note">No successful response</span></div>
+<div class="metric"><span class="metric-icon purple">↗</span><small>MEAN LATENCY</small><strong id="latency">—</strong><span>Per-target mean, selected window</span></div>
+</div>
+<section class="panel" id="live-panel" hidden>
+<div class="panel-head"><div><h3>Register a target</h3><p>Explicitly enter an address and protocol. No discovery scans.</p></div><button id="run-check" class="primary">▶ Run checks now</button></div>
+<form id="device-form" class="device-form"><label>Device name<input id="device-name" required maxlength="70" placeholder="Home server"></label><label>IP address<input id="address" required maxlength="60" placeholder="192.168.1.10"></label><label>Probe<select id="method"><option value="icmp">ICMP ping</option><option value="tcp">TCP port</option></select></label><label id="port-field" hidden>Port<input type="number" id="port" min="1" max="65535" placeholder="443"></label><button class="secondary" type="submit">+ Add target</button></form>
+<p class="hint" id="interval-note">Scheduled checks every 30 seconds after the previous cycle finishes.</p>
+</section>
+<div class="row-main">
+<section class="panel chart-panel"><div class="panel-head"><div><h3>Response time</h3><p>Observed probe latency · milliseconds · latest 90 samples</p></div><select id="chart-device" aria-label="Select target for chart"></select></div><div id="chart" class="chart"></div><div class="chart-legend"><span><i></i> Measured latency</span><span><i class="red-dot"></i> Probe failure</span><span>Gaps = no exact measurement</span></div></section>
+<section class="panel status-panel"><div class="panel-head"><div><h3>Target status</h3><p>Latest recorded result in the window</p></div></div><div id="status-list" class="status-list"></div></section>
+</div>
+<section class="panel"><div class="panel-head"><div><h3>Managed targets</h3><p>Probe method, latest result and observed success ratio.</p></div></div><div class="scroll"><table><thead><tr><th>Target</th><th>Address / probe</th><th>Status</th><th>Last latency</th><th>Success ratio</th><th>Samples</th><th></th></tr></thead><tbody id="targets"></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Probe failure history</h3><p>Consecutive failed observations, not confirmed device downtime.</p></div></div><div id="incidents" class="incidents"></div></section>
+<div id="notice" role="status" class="notice"></div>
+<footer>NetPulse · Local-first infrastructure monitoring · Observations are not full service availability guarantees.</footer>
+</div>
+</main></div><script src="/static/app.js" defer></script></body></html>
